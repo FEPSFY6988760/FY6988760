@@ -214,6 +214,34 @@
       display: block;
     }
 
+    /* ---------- Figure / graph ---------- */
+    figure.graph {
+      margin: 25px 0 5px 0;
+      text-align: center;
+    }
+
+    figure.graph svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+    }
+
+    figure.graph figcaption {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .graph .gridline { stroke: var(--border); stroke-width: 1; }
+    .graph .axis { stroke: var(--text); stroke-width: 1.5; }
+    .graph .label { fill: var(--text); font-size: 14px; font-family: 'Inter', Arial, sans-serif; }
+    .graph .value { fill: var(--text); font-size: 15px; font-weight: 600; font-family: 'Inter', Arial, sans-serif; }
+    .graph .title { fill: var(--text); font-size: 16px; font-weight: 600; font-family: 'Inter', Arial, sans-serif; }
+    .graph .bar-engine { fill: var(--accent-light); }
+    .graph .bar-electric { fill: #e8742c; }
+    .graph .bar-total { fill: var(--accent); }
+
     /* ---------- Video ---------- */
     video {
       width: 100%;
@@ -315,9 +343,7 @@
     <div class="section">
       <h3 id="Abstract">Abstract</h3>
       <p id="Abstract_InText">
-        In this project, I wanted to figure out what really makes a high-performance car tick. I explored how engineering breakthroughs have driven these cars from classic speed machines of the past to today’s modern hypercars. To tackle this question, I focused on engine technology, aerodynamic design, and construction materials across different eras. I gathered info from manufacturer websites, engineering articles, and technical features.  even used SketchUp to build simple 3D models of a few representative vehicles, including a Formula 1 car, an endurance racer, a modern hypercar, and a sporty sedan – to see how their designs compare visually.
-What I found were some pretty clear trends. Engines have gone from big, naturally-aspirated units to smaller turbocharged or hybrid setups. Aerodynamics evolved from fixed wings and spoilers to sophisticated active systems that balance downforce and drag on the fly. And the materials used in the chassis and body have shifted from heavy steel to lighter aluminum and advanced carbon-fiber composites. Altogether, these changes show how the industry is focusing on efficiency and control without sacrificing speed and taking into consideration environmental factors.
-        
+        Write your abstract here (150 words maximum). Summarise the key points of your whole article.
       </p>
     </div>
 
@@ -340,17 +366,53 @@ One interesting finding was how these advances often conflict: adding downforce 
 Electric vehicles are slowly but surely dominating benchmarks once filled with internal combustion engine powered vehicles, such as 0–60 mph times and lap records. Vehicles like the Tesla Model S Plaid and Rimac Nevera are pushing the limits of acceleration and performance, proving that EVs can outperform traditional supercars on both the street and the track, additionally at a very small fraction of the price, kind of showing that ICE cars are a waste of money if you're looking for only performance
 Global legislations are accelerating this shift. Countries across Europe, North America, and Asia are introducing stricter emissions standards, planning to ban the sale of new petrol and diesel vehicles within the next two decades. These laws are compelling manufacturers to invest heavily in electric technology, reshaping the automotive market and gradually reducing the production and sales of internal combustion vehicles.
 Governments are also providing financial support to boost the replacement of ICE cars with EV’s . Incentives include tax relief, grants, and subsidies for EV purchases, along with investment in charging infrastructure. Expanding networks of charging stations and incentives such as reduced road tax make owning an EV more accessible, further accelerating the transition toward electric performance cars.
-        Engineers have constantly sought lighter and stronger materials to improve performance. In the early 20th century, cars were built almost entirely from steel or iron, which is very strong but heavy. This made early performance cars durable but slow due to weight. In the late 20th century, aluminum started to replace steel in certain parts to cut weight. For example, Audi developed an Aluminum Space Frame (ASF) for its R8 supercar: the R8’s chassis is an aluminum monocoque that uses space-frame principlesen.wikipedia.org. Using aluminum shaves hundreds of kilograms off the car, improving acceleration and handling.
-I have really changed the way that i look at cars now, as it is a much deeper understanding, as well as being able to see the underlying engineering principles that go behind the engineering of cars.
-        As well as being able to see the active shift of ICE cars to EV'S
       </p>
+
+      <!-- Figure 1: McLaren P1 power split (data taken from the Introduction) -->
+      <figure class="graph">
+        <svg viewBox="0 0 600 360" role="img" aria-label="Bar chart of McLaren P1 power output: combustion engine about 737 PS, electric motor 179 PS, total about 916 PS">
+          <text class="title" x="300" y="26" text-anchor="middle">McLaren P1 power output (PS)</text>
+
+          <!-- Gridlines and y-axis labels -->
+          <line class="gridline" x1="70" y1="60" x2="570" y2="60" />
+          <line class="gridline" x1="70" y1="120" x2="570" y2="120" />
+          <line class="gridline" x1="70" y1="180" x2="570" y2="180" />
+          <line class="gridline" x1="70" y1="240" x2="570" y2="240" />
+          <text class="label" x="62" y="64" text-anchor="end">1000</text>
+          <text class="label" x="62" y="124" text-anchor="end">750</text>
+          <text class="label" x="62" y="184" text-anchor="end">500</text>
+          <text class="label" x="62" y="244" text-anchor="end">250</text>
+          <text class="label" x="62" y="304" text-anchor="end">0</text>
+
+          <!-- Bars (scale: 0.24 px per PS, baseline at y = 300) -->
+          <rect class="bar-engine" x="110" y="123.1" width="100" height="176.9" />
+          <rect class="bar-electric" x="250" y="257" width="100" height="43" />
+          <rect class="bar-total" x="390" y="80.2" width="100" height="219.8" />
+
+          <!-- Values above the bars -->
+          <text class="value" x="160" y="115" text-anchor="middle">737</text>
+          <text class="value" x="300" y="249" text-anchor="middle">179</text>
+          <text class="value" x="440" y="72" text-anchor="middle">916</text>
+
+          <!-- Axis and category labels -->
+          <line class="axis" x1="70" y1="300" x2="570" y2="300" />
+          <line class="axis" x1="70" y1="60" x2="70" y2="300" />
+          <text class="label" x="160" y="324" text-anchor="middle">Twin-turbo V8</text>
+          <text class="label" x="300" y="324" text-anchor="middle">Electric motor</text>
+          <text class="label" x="440" y="324" text-anchor="middle">Total output</text>
+        </svg>
+        <figcaption>
+          Figure 1: Power split of the McLaren P1 hybrid powertrain. The electric boost (179 PS) and total output (about 916 PS) are the figures quoted in the Introduction (McLaren, ref. 6); the V8 value is calculated as the difference (916 &minus; 179 = 737 PS).
+        </figcaption>
+      </figure>
     </div>
 
     <!-- ////////////////////////////// Presentation (LO 4.2) ////////////////////////////// -->
     <div class="section">
       <h3 id="Presentation">Conference Presentation</h3>
       <!-- Replace the file name with your own uploaded .mp4 (exact name, case-sensitive) -->
-      <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
+      <video width="800" height="450" controls preload="metadata">
+        <source src="ENG0018%20Presentation.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>
@@ -359,16 +421,29 @@ I have really changed the way that i look at cars now, as it is a much deeper un
     <div class="section">
       <h3 id="References">References</h3>
       <p>
-        Bugatti. (2022) Bugatti W16 Engine – the last of its kind [Press release]. Bugatti Newsroom. Available at: https://newsroom.bugatti.com/press-releases/bugatti-w16-engine-the-last-of-its-kind (Accessed: May 2025).newsroom.bugatti.com
-Formula1.com. (2020) 1950 vs 2020: Cars, drivers, safety and pit stops – how F1 has changed in 70 years [Online article]. Formula 1. Available at: https://www.formula1.com/en/latest/article/1950-vs-2020-cars-drivers-safety-and-pit-stops-how-f1-has-changed-in-70-years.62ITx6LlIY3qgzTctXgz1j (Accessed: May 2025)formula1.com.
-Formula One engines (2024) Wikipedia. Available at: https://en.wikipedia.org/wiki/Formula_One_engines (Accessed: May 2025)en.wikipedia.org.
-Mercedes-AMG Petronas Formula 1 Team. (n.d.) Feature: Downforce in Formula One, Explained [Online article]. Mercedes-AMG F1. Available at: https://www.mercedesamgf1.com/news/feature-downforce-in-formula-one-explained (Accessed: May 2025)mercedesamgf1.com.
-McLaren. (n.d.) MP4/1 [Web page]. McLaren Racing Heritage. Available at: https://www.mclaren.com/racing/heritage/formula-1/cars/1981-formula-1-mclaren-mp4-1/ (Accessed: May 2025)mclaren.com.
-McLaren Automotive. (2013) McLaren P1™ Design – Form Equals Function [Web page]. McLaren Cars. Available at: https://cars.mclaren.com/us-en/legacy/mclaren-p1/design (Accessed: May 2025)cars.mclaren.comcars.mclaren.com.
-Mercedes-AMG Petronas Formula 1 Team. (n.d.) Downforce in Formula One, Explained [Online article]. Available at: https://www.mercedesamgf1.com/news/feature-downforce-in-formula-one-explained (Accessed: May 2025)mercedesamgf1.com. (See also Active Aerodynamics section above.)
-Audi AG. (2024) Audi R8 [Wikipedia]. Available at: https://en.wikipedia.org/wiki/Audi_R8 (Accessed: May 2025)en.wikipedia.org.
-MotorTrend. (2014) “McLaren P1: Everything You Need to Know About McLaren’s Hypercar” [Online Feature]. Available at: https://www.motortrend.com/features/mclaren-p1 (Accessed: May 2025)motortrend.com.
+        1. Katz (2006) – Aerodynamics of Race Cars
+https://www.annualreviews.org/content/journals/10.1146/annurev.fluid.38.050304.092016
 
+2. Taub et al. (2019) – Materials for Automotive Lightweighting
+https://www.annualreviews.org/content/journals/10.1146/annurev-matsci-070218-010134
+
+3. Hu et al. – Engine Downsizing and Supercharging
+https://journals.sagepub.com/doi/full/10.1177/0954407016636971
+
+4. Skeete (2019) – Motorsport and Low-Carbon Innovation
+https://www.sciencedirect.com/science/article/pii/S0959652619300551
+
+5. FIA – 2026 Formula 1 Media Kit
+https://www.fia.com/sites/default/files/media_kit_2026_gb_03.06_1.pdf
+
+6. McLaren – Official McLaren P1 Information
+https://www.mclaren.com/cars/gl_en/ultimate-models/mclaren-p1
+
+7. International Energy Agency – Global EV Outlook 2026
+https://www.iea.org/reports/global-ev-outlook-2026
+
+8. National Academies (2021) – Assessment of Technologies for Improving Light-Duty Vehicle Fuel Economy
+https://www.nationalacademies.org/read/26092
 
       </p>
     </div>
